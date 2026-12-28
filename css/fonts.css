@@ -1,0 +1,17 @@
+/* Fontes abertas (SIL OFL), guardadas junto do app para funcionar sem internet. */
+@font-face{font-family:"Anton";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/anton-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo Black";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/archivo-black-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/bodoni-moda-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/fraunces-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/jost-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/jost-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/jost-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/jost-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Display";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/red-hat-display-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Display";font-weight:800;font-style:normal;font-display:swap;src:url("../fonts/red-hat-display-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Display";font-weight:900;font-style:normal;font-display:swap;src:url("../fonts/red-hat-display-latin-900-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/red-hat-text-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/red-hat-text-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/red-hat-text-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/red-hat-text-latin-700-normal.woff2") format("woff2")}
