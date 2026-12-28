@@ -15,6 +15,9 @@ import { integrations } from './views/integrations.js';
 import { SERVICES } from './services/index.js';
 import { backupActions } from './backup.js';
 import { openExport, saveFile, shareFiles } from './views/export.js';
+import { openLaunch, launchActions } from './views/launch.js';
+import { sync, cleanCode } from './sync.js';
+import { syncActions, syncStatus, askConnect } from './views/sync.js';
 
 const NAV = [['inicio', 'Início', 'home'], ['painel', 'Painel', 'grid'], ['fotos', 'Usar minhas fotos', 'image'], ['nova', 'Nova campanha', 'plus'], ['imagens', 'Editor de imagens', 'edit'], ['videos', 'Editor de vídeos', 'film'], ['biblioteca', 'Biblioteca', 'library'], ['integracoes', 'Ajustes e backup', 'plug']];
 const VIEWS = { inicio: home, painel: dashboard, nova: wizard, fotos: photos, biblioteca: library, integracoes: integrations };
@@ -40,7 +43,7 @@ let saving = false;
 function saveState(why) { if (why) saving = why === 'saving'; const s = $('#save'); if (!s) return; s.innerHTML = String(store.failed ? html`<b>${store.failed}</b>${store.adapter && html`<button data-act="retry">Tentar de novo</button>`}` : saving ? 'Salvando…' : store.adapter?.label || 'Conectando…'); }
 
 const actions = {
-  ...backupActions, exshare: shareFiles, install: () => window.mmsInstall?.(),
+  ...backupActions, ...syncActions, ...launchActions, launch: (el) => { store.list().forEach(hydrate); openLaunch(el.dataset.id); }, exshare: shareFiles, install: () => window.mmsInstall?.(),
   skip: (el, e) => { e.preventDefault(); $('#main').focus(); },
   menu: () => document.body.classList.toggle('open'), close: closeDialog,
   copyreq: () => copyText($('#dlg').dataset.copy),
@@ -56,12 +59,23 @@ document.addEventListener('click', (e) => { const el = e.target.closest('[data-a
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.classList.remove('open'); });
 
 async function start(saved) {
-  loadDraft(saved?.draft); store.on((w) => { saveState(w); if (w === 'ready' && cur && ![wizard, photos].includes(cur) && !(cur === editor && editor.current()?.undo.length)) route(true); });
+  loadDraft(saved?.draft); store.on((w) => { if (w === 'sync') return syncStatus(); saveState(w); if (w === 'ready' && cur && ![wizard, photos].includes(cur) && !(cur === editor && editor.current()?.undo.length)) route(true); });
   store.boot();
   SERVICES.claude.init().then(() => { if (cur && [project, integrations, dashboard].includes(cur) && !document.activeElement?.matches('input,textarea,select')) route(true); else if (cur === project) $('#direction') && route(true); });
   addEventListener('mms:redraw', () => route(true));
   await loadFonts(['500 40px "Bodoni Moda"', '400 40px Jost', '500 40px Jost', '700 40px Jost', '800 40px "Red Hat Display"', '400 40px "Red Hat Text"', '500 40px "Red Hat Text"', '600 40px "Red Hat Text"', '700 40px "Red Hat Text"', '400 40px Anton', '500 40px Fraunces', '400 40px "Instrument Serif"', '400 40px "Archivo Black"']);
-  addEventListener('hashchange', () => route()); route();
+  addEventListener('hashchange', () => invited() || route()); if (!invited()) route();
+  // A nuvem só troca uma campanha quando ninguém está mexendo nela.
+  const idle = () => !$('#dlg').open && !document.activeElement?.matches('input,textarea,select');
+  const shown = (id) => cur === editor ? editor.current()?.project.id === id : cur === project && location.hash === '#projeto-' + id;
+  sync.free = (id) => !$('#dlg').open && !(shown(id) && (!idle() || (cur === editor && (editor.current().undo.length || editor.current().playing))));
+  sync.changed = (id) => { if (id ? shown(id) : [home, dashboard, library].includes(cur) && idle()) route(true); };
+  sync.start();
+}
+/** Link ou QR code de outro aparelho: #sync-CÓDIGO. O código sai da barra de endereço na hora. */
+function invited() {
+  if (!location.hash.startsWith('#sync-')) return false;
+  const code = cleanCode(location.hash); history.replaceState(null, '', '#integracoes'); route(); if (sync.available) askConnect(code); return true;
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ draft: draft.d }));

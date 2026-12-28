@@ -64,6 +64,7 @@ const I = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   edit: '<path d="m5 19 1-4L16.5 4.5l3 3L9 18z"/><path d="m14 7 3 3"/>', shape: '<rect x="3.5" y="10" width="10.5" height="10.5" rx="1.5"/><circle cx="15" cy="9" r="5.5"/>',
   spark: '<path d="M12 3.5c.8 5 3.5 7.7 8.5 8.5-5 .8-7.7 3.5-8.5 8.5-.8-5-3.5-7.7-8.5-8.5 5-.8 7.7-3.5 8.5-8.5z"/>',
+  send: '<path d="M20.500 3.500 10 14M20.500 3.500l-6.500 17-4-6.500-6.500-4z"/>', sync: '<path d="M4.500 10.500a7.700 7.700 0 0 1 14-3M19.500 13.500a7.700 7.700 0 0 1-14 3"/><path d="M19 3.500v4.500h-4.500M5 20.500V16h4.500"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
 };
 export const icon = (n, s = 20) => raw(`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ''}</svg>`);

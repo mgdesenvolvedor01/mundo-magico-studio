@@ -7,12 +7,13 @@ import { paint, thumb, options, fonts } from '../ui.js';
 import { prefs } from '../prefs.js';
 import { directionView, directionActions } from './direction.js';
 import { editProject } from './wizard.js';
+import { canLaunch } from './launch.js';
 
 let P = null;
 const redraw = () => dispatchEvent(new CustomEvent('mms:redraw'));
 export const pieceCard = (p, x, showProject) => html`<article class="card piece"><a class="art" href="#peca-${x.id}" aria-label="Editar ${x.name}">${thumb(p, x, 300)}${x.slides.length > 1 && html`<em>${plural(x.slides.length, x.formatId === 'carrossel' ? 'página' : 'cena', x.formatId === 'carrossel' ? 'páginas' : 'cenas')}</em>`}</a>
   <div class="meta"><div><h3><a href="#peca-${x.id}">${x.name}</a></h3><small>${showProject ? p.brief.produto + ' · ' : ''}${style(x.styleId).short} · ${format(x.formatId).w}×${format(x.formatId).h}</small></div></div>
-  <div class="row acts"><a class="btn sm" href="#peca-${x.id}">${icon('edit', 18)} Editar</a><button class="ib" data-act="export" data-id="${x.id}" aria-label="Exportar ${x.name}" title="Exportar">${icon('download')}</button><button class="ib" data-act="duppiece" data-id="${x.id}" aria-label="Duplicar ${x.name}" title="Duplicar">${icon('copy')}</button><button class="ib" data-act="delpiece" data-id="${x.id}" aria-label="Excluir ${x.name}" title="Excluir">${icon('trash')}</button></div></article>`;
+  <div class="row acts"><a class="btn sm" href="#peca-${x.id}">${icon('edit', 18)} Editar</a>${canLaunch && html`<button class="ib" data-act="launch" data-id="${x.id}" aria-label="Lançar ${x.name} nas redes" title="Lançar nas redes">${icon('send')}</button>`}<button class="ib" data-act="export" data-id="${x.id}" aria-label="Exportar ${x.name}" title="Exportar">${icon('download')}</button><button class="ib" data-act="duppiece" data-id="${x.id}" aria-label="Duplicar ${x.name}" title="Duplicar">${icon('copy')}</button><button class="ib" data-act="delpiece" data-id="${x.id}" aria-label="Excluir ${x.name}" title="Excluir">${icon('trash')}</button></div></article>`;
 
 export const project = {
   title: 'Campanha',

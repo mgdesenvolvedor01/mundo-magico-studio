@@ -26,6 +26,8 @@ async function localAdapter() {
     upload: async (file) => { const id = uid('m'); await req(st('media', 'readwrite').put(file, id)); return { id }; },
     url: async (id) => { const b = await req(st('media').get(id)); return b ? URL.createObjectURL(b) : null; },
     blob: (id) => req(st('media').get(id)),
+    // Usados pela sincronização, que mantém o mesmo id nos dois aparelhos.
+    putMedia: (id, b) => req(st('media', 'readwrite').put(b, id)), keys: () => req(st('media').getAllKeys()),
   };
 }
 function memoryAdapter() {
@@ -95,9 +97,10 @@ export const store = {
   },
   async remove(p) {
     if (p.sample) return this.save({ id: p.id, deleted: true, updatedAt: Date.now() });
-    this.projects = this.projects.filter((x) => x.id !== p.id);
-    await this.busy.get(p.id); await this.ready; await this.adapter.del(p.id);
+    this.onremove?.(p.id); await this.drop(p.id); this.emit('removed');
   },
+  /** Tira só deste aparelho. */
+  async drop(id) { this.projects = this.projects.filter((x) => x.id !== id); await this.busy.get(id); await this.ready; await this.adapter.del(id); },
   async upload(file) { await this.ready; return this.adapter.upload(file); },
   /** Arquivo original, usado no som do vídeo e no backup. */
   async mediaBlob(m) { if (m.url) return (await fetch(m.url)).blob(); await this.ready; return this.adapter.blob(m.id); },
