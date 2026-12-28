@@ -7,6 +7,8 @@ const cache = new Map();
 export const LIMIT = window.claude ? 32 : 300;
 const MAX = 2160;
 export const mediaOf = (id) => cache.get(id);
+/** A sincronização chama isto quando a foto que faltava chega. */
+export const forget = (id) => cache.delete(id);
 
 function probeImage(src) {
   const s = 64, c = document.createElement('canvas'); c.width = c.height = s;

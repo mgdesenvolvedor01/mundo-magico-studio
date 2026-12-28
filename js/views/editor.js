@@ -7,6 +7,7 @@ import { FONTS, STYLES, MOTIONS, format, style } from '../config.js';
 import { store } from '../store.js';
 import { hydrate, compose, paletteFor, hasPhotoPalette } from '../compose.js';
 import { openCutout } from './cutout.js';
+import { canLaunch } from './launch.js';
 import { ensureAll, ingest, mediaOf, clip, seekVideos, followVideos, pauseVideos } from '../media.js';
 import { render, total, startOf, animated, locate, color, layoutText, mediaIds } from '../render.js';
 import { prefs } from '../prefs.js';
@@ -178,7 +179,7 @@ export const editor = {
     E.playing = false; E.scrub = false;
     const v = isVid(f.piece), sib = store.list().map(hydrate).flatMap((p) => p.pieces.filter((x) => animated(x) === v).map((x) => ({ id: x.id, name: `${p.brief.produto}: ${x.name}` })));
     return html`<div class="ed"><header class="edtop"><h1>${v ? 'Editor de vídeos' : 'Editor de imagens'}</h1><label class="field"><span class="vh">Peça aberta</span><select id="ed-pick">${options(sib, f.piece.id)}</select></label>
-      <div class="row nowrap"><button class="ib" id="ed-undo" data-act="undo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">${icon('undo')}</button><button class="ib" id="ed-redo" data-act="redo" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">${icon('redo')}</button><a class="btn sm line hidesm" href="#projeto-${f.project.id}">Campanha</a><button class="btn sm y" data-act="export" data-id="${f.piece.id}">${icon('download', 18)} Exportar</button></div></header>
+      <div class="row nowrap"><button class="ib" id="ed-undo" data-act="undo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">${icon('undo')}</button><button class="ib" id="ed-redo" data-act="redo" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">${icon('redo')}</button><a class="btn sm line hidesm" href="#projeto-${f.project.id}">Campanha</a>${canLaunch && html`<button class="btn sm y" data-act="launch" data-id="${f.piece.id}">${icon('send', 18)} Lançar</button>`}<button class="btn sm ${canLaunch ? 'line' : 'y'}" data-act="export" data-id="${f.piece.id}">${icon('download', 18)} Exportar</button></div></header>
       <div id="ed-stage"><div id="ed-frame"><canvas id="ed-cv" aria-label="Peça em edição"></canvas><div id="ed-guide" hidden></div><div id="ed-sel" hidden><i id="ed-h"></i></div></div></div>
       <div id="ed-strip"></div><aside id="ed-panel" aria-label="Propriedades"></aside></div>`;
   },
@@ -205,7 +206,7 @@ export const editor = {
     removeEventListener('keydown', keys); addEventListener('keydown', keys);
     await fonts; await ensureAll(E.project.media); if (E === me && $('#ed-cv')) { draw(); if (E.tab !== 'camadas') panel(); }
   },
-  unmount() { stop(); ro?.disconnect(); removeEventListener('keydown', keys); if (E) { commit(); store.save(E.project, { touch: E.undo.length > 0 }); } },
+  unmount() { stop(); ro?.disconnect(); removeEventListener('keydown', keys); if (E) { commit(); if (E.undo.length || store.projects.includes(E.project)) store.save(E.project, { touch: E.undo.length > 0 }); } }, // sem edição e já trocada pela sincronização: não regrava a versão antiga
   context: () => E && { project: E.project, piece: E.piece },
   current: () => E,
   actions: {
