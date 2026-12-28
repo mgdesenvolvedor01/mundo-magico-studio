@@ -6,7 +6,7 @@ import { store } from './store.js';
 import { clone, uid, plural } from './util.js';
 import { forget } from './media.js';
 
-export const ENDPOINT = '';
+export const ENDPOINT = 'https://drhrtcteduoxgiaxfmur.supabase.co/functions/v1/sync';
 const KEY = 'mms.sync', MAX_FILE = 49e6, te = new TextEncoder(), td = new TextDecoder();
 const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
