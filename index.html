@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundo Mágico Studio</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#060C0C">
+<meta name="robots" content="noindex">
+<script src="pwa.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-act="skip">Ir para o conteúdo</a>
+<div id="app">
+  <aside id="side" aria-label="Menu lateral"></aside>
+  <div id="veil" data-act="menu"></div>
+  <div id="col">
+    <header id="top"></header>
+    <main id="main" tabindex="-1"><p class="boot">Abrindo o Mundo Mágico Studio…</p></main>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
